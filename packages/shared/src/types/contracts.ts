@@ -40,12 +40,27 @@ export interface MpLegalDocVO {
   content: string;
 }
 
+export interface MpFeatureFlagsVO {
+  articleRelatedEnabled: boolean;
+  noticeGateEnabled: boolean;
+  i18nSwitcherEnabled: boolean;
+}
+
+export interface MpPosterQrCodeVO {
+  targetType: BannerTargetType;
+  targetId: string;
+  scene: string;
+  qrCodeUrl: string;
+  cached: boolean;
+}
+
 export interface MpBootstrapVO {
   lang: LangCode;
   importantNotice: MpLegalDocVO;
   columns: DictOptionVO[];
   tags: DictOptionVO[];
   brandVideo: MediaVideoVO;
+  featureFlags: MpFeatureFlagsVO;
 }
 
 export interface MpBannerVO {
@@ -247,6 +262,7 @@ export interface AdminArticleDetailVO {
   homePinSort?: number;
   viewCount: number;
   fullPushed: boolean;
+  posterQrUrl?: string;
   translations: ArticleI18nInput[];
 }
 
@@ -290,6 +306,7 @@ export interface AdminActivityDetailVO {
   status: PublishStatus;
   homePinned: boolean;
   homePinSort?: number;
+  posterQrUrl?: string;
   translations: ActivityI18nInput[];
 }
 
@@ -354,8 +371,8 @@ export interface AdminSiteConfigVO {
     websiteQrCodeUrl: string;
   };
   brandVideo: {
-    'zh-HK': MediaVideoVO;
-    'zh-CN'?: MediaVideoVO;
+    'zh-CN': MediaVideoVO;
+    'zh-HK'?: MediaVideoVO;
     en?: MediaVideoVO;
   };
   articleDefaultDisclaimer: I18nText;
